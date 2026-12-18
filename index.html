@@ -1,350 +1,698 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE PLAGIARISM FILE</title>
+<title>THE PLAGIARISM FILE | Daffa Octavian</title>
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
 :root{
---ink:#171717;
---paper:#f2efe7;
---red:#e33125;
---grey:#77736c;
+ --black:#171717;
+ --paper:#f2efe7;
+ --red:#df382c;
+ --gray:#77736c;
+ --line:#d3cec2;
 }
+*{box-sizing:border-box}
 body{
-margin:0;background:#202020;color:var(--ink);
-font-family:Arial,Helvetica,sans-serif;
-min-height:100vh;
+ margin:0;
+ background:#222;
+ color:var(--black);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
 }
-.topbar{
-padding:20px 15px 8px;text-align:center;color:var(--paper);
+.top{
+ text-align:center;
+ color:var(--paper);
+ padding:20px 12px 12px;
 }
-.topbar small{letter-spacing:4px;color:#aaa;font-size:9px}
-.topbar h2{font-size:17px;font-weight:900;letter-spacing:3px;margin:8px}
-.topbar p{font-size:10px;color:#aaa}
-.book-wrap{display:flex;justify-content:center;padding:12px}
+.top small{
+ font-size:9px;
+ letter-spacing:4px;
+ color:#aaa;
+}
+.top h1{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:3px;
+ margin:8px 0;
+}
+.top h1 span{color:var(--red)}
+.top p{
+ color:#aaa;
+ font-size:10px;
+ letter-spacing:2px;
+ margin:0;
+}
+.book-area{
+ display:flex;
+ justify-content:center;
+ padding:12px;
+}
 .book{
-position:relative;width:min(90vw,440px);
-height:min(132vw,620px);min-height:450px;
-max-height:68vh;perspective:1800px;
+ position:relative;
+ width:min(92vw,600px);
+ height:min(128vw,740px);
+ min-height:520px;
+ max-height:72vh;
+ background:var(--paper);
+ box-shadow:0 12px 35px #0009;
+ overflow:hidden;
+ border:1px solid #555;
 }
 .page{
-position:absolute;inset:0;
-background:var(--paper);
-padding:25px 23px;
-overflow-y:auto;
-transform-origin:left center;
-transition:transform .8s ease;
-backface-visibility:hidden;
-box-shadow:4px 5px 20px #0008;
-border-left:1px solid #bbb;
+ position:absolute;
+ inset:0;
+ padding:clamp(22px,5vw,42px);
+ background:var(--paper);
+ overflow-y:auto;
+ opacity:0;
+ visibility:hidden;
+ transform:translateX(30px);
+ transition:opacity .35s ease,transform .35s ease;
 }
-.page:nth-child(1){z-index:5}
-.page:nth-child(2){z-index:4}
-.page:nth-child(3){z-index:3}
-.page:nth-child(4){z-index:2}
-.page:nth-child(5){z-index:1}
-.page.flipped{transform:rotateY(-180deg)}
-.page:not(.cover){background-image:linear-gradient(#dedbd2 1px,transparent 1px);background-size:100% 34px}
-.cover{
-background:var(--ink);color:var(--paper);
-border:8px solid var(--paper);
-outline:1px solid var(--red);outline-offset:-15px;
-display:flex;flex-direction:column;
-justify-content:space-between;
-padding:35px 27px;
+.page.active{
+ opacity:1;
+ visibility:visible;
+ transform:translateX(0);
+ z-index:2;
 }
-.cover-top,.cover-bottom{
-display:flex;justify-content:space-between;
-font-size:9px;letter-spacing:2px;
+.page.exit-left{
+ transform:translateX(-30px);
 }
+.page::-webkit-scrollbar{width:4px}
+.page::-webkit-scrollbar-thumb{background:var(--red)}
 .red{color:var(--red)}
-.cover h1{
-font-size:clamp(46px,12vw,68px);
-line-height:.83;letter-spacing:-4px;
-font-weight:1000;margin:0;
+.muted{color:var(--gray)}
+.rule{
+ height:3px;
+ width:48px;
+ background:var(--red);
+ margin:15px 0;
 }
-.cover h1 span{color:var(--red)}
-.cover-sub{
-font-size:13px;line-height:1.5;
-max-width:240px;border-left:4px solid var(--red);
-padding-left:12px;margin-top:24px;
-}
-.stamp{
-border:2px solid var(--red);color:var(--red);
-display:inline-block;padding:8px 12px;
-font-size:10px;font-weight:bold;
-letter-spacing:2px;transform:rotate(-5deg);
-}
-.cover-author{font-size:10px;line-height:1.8;letter-spacing:1px}
 .kicker{
-display:flex;justify-content:space-between;
-font-size:9px;letter-spacing:2px;
-font-weight:bold;border-bottom:2px solid var(--ink);
-padding-bottom:9px;margin-bottom:18px;
+ display:flex;
+ justify-content:space-between;
+ border-bottom:2px solid var(--black);
+ padding-bottom:10px;
+ margin-bottom:24px;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:2px;
 }
 .kicker span:last-child{color:var(--red)}
-.chapter{
-font-size:clamp(25px,7vw,36px);
-font-weight:1000;line-height:.95;
-letter-spacing:-1.5px;margin:12px 0 20px;
-text-transform:uppercase;
+.chapter-number{
+ font-size:clamp(42px,10vw,75px);
+ line-height:1;
+ color:var(--red);
+ font-weight:1000;
 }
-.chapter em{font-style:normal;color:var(--red)}
-.section-no{
-font-size:44px;font-weight:1000;color:var(--red);
-line-height:1;margin-bottom:5px;
+.chapter-title{
+ font-size:clamp(32px,8vw,53px);
+ line-height:.95;
+ font-weight:1000;
+ letter-spacing:-2px;
+ margin:12px 0 20px;
+ text-transform:uppercase;
 }
 h3{
-font-size:13px;font-weight:900;
-text-transform:uppercase;margin:18px 0 7px;
-border-left:3px solid var(--red);padding-left:9px;
+ font-size:15px;
+ font-weight:900;
+ text-transform:uppercase;
+ border-left:4px solid var(--red);
+ padding-left:10px;
+ margin:22px 0 10px;
 }
 p,li{
-font-size:11.5px;line-height:1.65;
-text-align:justify;margin-bottom:9px;
+ font-size:13px;
+ line-height:1.75;
+ text-align:justify;
 }
-ol,ul{padding-left:20px}
-.highlight{
-background:var(--ink);color:var(--paper);
-padding:13px;margin:15px 0;
-font-size:11px;line-height:1.6;
+li{margin-bottom:8px}
+ol,ul{padding-left:22px}
+.big-text{
+ font-size:19px;
+ line-height:1.5;
+ font-weight:800;
 }
-.highlight strong{color:#ff5b4d}
-.big-number{
-font-size:55px;color:var(--red);
-font-weight:1000;line-height:1;
+.note{
+ background:var(--black);
+ color:var(--paper);
+ padding:17px;
+ margin:20px 0;
+ font-size:12px;
+ line-height:1.7;
 }
-.rule{height:3px;background:var(--red);width:45px;margin:12px 0}
+.note strong{color:#ff6155}
 .quote{
-font-size:15px;font-weight:900;line-height:1.35;
-border-left:5px solid var(--red);padding:12px;
-margin:20px 0;background:#e5e0d5;
+ border-left:5px solid var(--red);
+ padding:15px;
+ background:#e5e0d5;
+ font-weight:900;
+ font-size:17px;
+ line-height:1.4;
+ margin:20px 0;
 }
-.refs p{font-size:9px;line-height:1.5;margin-bottom:9px}
-.footer{
-position:relative;border-top:1px solid #aaa;
-padding-top:8px;margin-top:16px;
-font-size:9px;letter-spacing:2px;
-display:flex;justify-content:space-between;
+.card-editorial{
+ border-top:3px solid var(--red);
+ padding:12px 5px;
+ height:100%;
 }
-.controls{
-display:flex;justify-content:center;align-items:center;
-gap:15px;padding:13px 5px;
+.card-editorial b{
+ font-size:30px;
+ color:var(--red);
 }
-.controls button{
-background:var(--red);border:0;color:white;
-padding:10px 16px;border-radius:2px;
-font-weight:bold;font-size:11px;
+.card-editorial h4{
+ font-size:13px;
+ font-weight:900;
+ text-transform:uppercase;
 }
-.controls button:disabled{opacity:.3}
-#counter{color:white;font-size:12px}
-.hint{text-align:center;color:#aaa;font-size:10px;padding-bottom:18px}
+.card-editorial p{font-size:11px}
+.cover{
+ background:var(--black);
+ color:var(--paper);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ border:9px solid var(--paper);
+ outline:1px solid var(--red);
+ outline-offset:-17px;
+}
+.cover-top,.cover-bottom{
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ letter-spacing:2px;
+}
+.cover-main{margin:auto 0}
+.cover-stamp{
+ display:inline-block;
+ color:var(--red);
+ border:2px solid var(--red);
+ padding:8px 12px;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:bold;
+ transform:rotate(-4deg);
+}
+.cover h2{
+ font-size:clamp(48px,12vw,85px);
+ line-height:.8;
+ letter-spacing:-5px;
+ font-weight:1000;
+ margin:35px 0 22px;
+}
+.cover h2 span{color:var(--red)}
+.cover-sub{
+ border-left:4px solid var(--red);
+ padding-left:13px;
+ font-size:13px;
+ line-height:1.6;
+ max-width:270px;
+}
+.cover-bottom strong{color:white}
+.cover-bottom{line-height:1.8}
+.cover-year{color:var(--red);font-weight:bold}
+.author-line{
+ border-top:1px solid #777;
+ padding-top:10px;
+}
+.page-footer{
+ border-top:1px solid var(--line);
+ padding-top:10px;
+ margin-top:25px;
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ letter-spacing:2px;
+ color:var(--gray);
+}
+.toc-item{
+ display:flex;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ padding:11px 0;
+ font-size:12px;
+ font-weight:bold;
+}
+.toc-item span:last-child{color:var(--red)}
+.references p{
+ font-size:11px;
+ line-height:1.6;
+ margin-bottom:13px;
+}
+.final-page{
+ background:var(--black);
+ color:var(--paper);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ text-align:center;
+}
+.final-page h2{
+ font-size:clamp(40px,10vw,70px);
+ font-weight:1000;
+ letter-spacing:-3px;
+}
+.final-page p{
+ text-align:center;
+ color:#ccc;
+}
+.navigation{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ padding:12px 5px;
+}
+.navigation button{
+ background:var(--red);
+ color:white;
+ border:0;
+ border-radius:3px;
+ padding:11px 16px;
+ font-size:11px;
+ font-weight:bold;
+}
+.navigation button:disabled{opacity:.3}
+#pageCount{
+ color:white;
+ font-size:12px;
+ min-width:55px;
+ text-align:center;
+}
+.progress{
+ width:min(80vw,400px);
+ height:3px;
+ margin:0 auto;
+ background:#555;
+}
+#progressBar{
+ height:100%;
+ background:var(--red);
+ width:10%;
+ transition:width .3s;
+}
+.shortcuts{
+ text-align:center;
+ padding:12px;
+ color:#999;
+ font-size:10px;
+ letter-spacing:1px;
+}
 @media(max-width:480px){
-.page{padding:22px 19px}
-p,li{font-size:10.5px}
-h3{font-size:12px}
-.cover{padding:30px 23px}
+ .book{height:68vh;min-height:470px}
+ p,li{font-size:12px}
+ h3{font-size:13px}
+ .page{padding:23px 20px}
 }
 </style>
 </head>
 
 <body>
-<header class="topbar">
-<small>INDEPENDENT ACADEMIC PUBLICATION</small>
-<h2>THE <span class="red">PLAGIARISM</span> FILE</h2>
-<p>EDUCATION • ETHICS • INTEGRITY</p>
+
+<header class="top">
+ <small>INDEPENDENT ACADEMIC PUBLICATION</small>
+ <h1>THE <span>PLAGIARISM</span> FILE</h1>
+ <p>EDUCATION • ETHICS • INTEGRITY</p>
 </header>
 
-<div class="book-wrap">
+<main class="book-area">
 <div class="book" id="book">
 
-<!-- 01 COVER -->
-<section class="page cover">
-<div class="cover-top">
-<span>THE CASE FILE / 001</span>
-<span class="red">2026 EDITION</span>
-</div>
-<div>
-<div class="stamp">ACADEMIC INTEGRITY</div>
-<h1>THE<br>PLAGI<span>ARISM</span><br>FILE.</h1>
-<div class="cover-sub">
-MEMAHAMI, MENGENALI, DAN MENGHINDARI PLAGIARISME
-</div>
-<div style="font-size:10px;color:#aaa;margin-top:24px;letter-spacing:2px">
-AN INVESTIGATION INTO ACADEMIC HONESTY
-</div>
-</div>
-<div class="cover-bottom">
-<div class="cover-author">
-WRITTEN BY<br>
-<strong>KUSMANDANI DAFFA OCTAVIAN</strong><br>
-BISNIS DIGITAL
-</div>
-<span class="red">VOL. 01</span>
-</div>
+<!-- HALAMAN 1: SAMPUL -->
+<section class="page cover active">
+ <div class="cover-top">
+  <span>THE CASE FILE / 001</span>
+  <span class="cover-year">2026 EDITION</span>
+ </div>
+ <div class="cover-main">
+  <div class="cover-stamp">ACADEMIC INTEGRITY</div>
+  <h2>THE<br>PLAGI<span>ARISM</span><br>FILE.</h2>
+  <div class="cover-sub">
+   MEMAHAMI, MENGENALI, DAN MENGHINDARI PLAGIARISME DI ERA DIGITAL.
+  </div>
+  <div class="rule"></div>
+  <small style="letter-spacing:2px;color:#aaa">
+   AN INVESTIGATION INTO ACADEMIC HONESTY
+  </small>
+ </div>
+ <div class="cover-bottom">
+  <div>
+   WRITTEN BY<br>
+   <strong>KUSMANDANI DAFFA OCTAVIAN</strong><br>
+   PROGRAM STUDI BISNIS DIGITAL
+  </div>
+  <span class="cover-year">VOL. 01</span>
+ </div>
 </section>
 
-<!-- 02 -->
+<!-- HALAMAN 2: KATA PENGANTAR -->
 <section class="page">
-<div class="kicker"><span>THE INVESTIGATION / 01</span><span>01—05</span></div>
-<div class="section-no">01</div>
-<h2 class="chapter">MENGENAL<br><em>PLAGIARISME.</em></h2>
-
-<h3>01.1 Pengertian Plagiarisme</h3>
-<p>Plagiarisme adalah tindakan mengambil atau menggunakan ide, gagasan, tulisan, karya, maupun hasil pemikiran orang lain tanpa memberikan pengakuan atau mencantumkan sumber aslinya. Tindakan ini dapat terjadi secara sengaja maupun tidak sengaja, baik dalam lingkungan pendidikan, pekerjaan, maupun kehidupan sehari-hari.</p>
-<p>Dalam dunia pendidikan, plagiarisme merupakan salah satu bentuk pelanggaran terhadap etika akademik. Mahasiswa dituntut menghasilkan karya berdasarkan pemikiran dan pemahamannya sendiri serta menghargai karya orang lain melalui pencantuman sumber yang benar.</p>
-
-<div class="highlight">
-<strong>CATATAN PENTING</strong><br>
-Menggunakan karya orang lain bukanlah masalah selama dilakukan dengan cara yang benar dan sumbernya diakui.
-</div>
-
-<h3>01.2 Jenis-Jenis Plagiarisme</h3>
-<ol>
-<li><b>Plagiarisme langsung:</b> Menyalin tulisan orang lain secara utuh tanpa mencantumkan sumber.</li>
-<li><b>Plagiarisme parafrasa:</b> Mengubah susunan kata tanpa memberikan atribusi.</li>
-<li><b>Plagiarisme ide:</b> Menggunakan gagasan seseorang seolah-olah milik sendiri.</li>
-<li><b>Self-plagiarism:</b> Menggunakan kembali karya sendiri yang telah dipublikasikan tanpa penjelasan.</li>
-<li><b>Plagiarisme sumber:</b> Menggunakan informasi atau kutipan tanpa menyebutkan referensi sebenarnya.</li>
-</ol>
-<p>Plagiarisme bukan hanya menyalin tulisan, tetapi juga menyangkut kejujuran dalam mengakui hasil pemikiran orang lain.</p>
-<div class="footer"><span>THE PLAGIARISM FILE</span><span>02 / 05</span></div>
+ <div class="kicker">
+  <span>EDITORIAL / PREFACE</span>
+  <span>01—10</span>
+ </div>
+ <div class="chapter-number">00</div>
+ <h2 class="chapter-title">KATA<br><span class="red">PENGANTAR.</span></h2>
+ <div class="rule"></div>
+ <p class="big-text">
+ Kejujuran adalah fondasi dari setiap karya yang memiliki nilai.
+ </p>
+ <p>
+ Puji syukur ke hadirat Tuhan Yang Maha Esa karena e-book berjudul "The Plagiarism File: Memahami, Mengenali, dan Menghindari Plagiarisme di Era Digital" ini dapat disusun sebagai bahan pembelajaran mengenai pentingnya kejujuran intelektual.
+ </p>
+ <p>
+ Perkembangan teknologi informasi memberikan kemudahan bagi mahasiswa dalam mencari, mengolah, dan menyebarkan pengetahuan. Berbagai informasi kini dapat ditemukan melalui internet dalam waktu singkat. Namun, kemudahan tersebut juga menghadirkan tantangan, terutama dalam menjaga keaslian karya akademik.
+ </p>
+ <p>
+ E-book ini membahas pengertian plagiarisme, jenis-jenisnya, penyebab dan dampaknya, cara pencegahan, penggunaan kecerdasan buatan, serta pentingnya membangun integritas akademik.
+ </p>
+ <p>
+ Penulis berharap buku sederhana ini dapat menambah wawasan pembaca dan mendorong kebiasaan belajar serta menulis secara jujur dan bertanggung jawab.
+ </p>
+ <div class="author-line">
+  <p>Penulis,</p>
+  <b>KUSMANDANI DAFFA OCTAVIAN</b><br>
+  <small>PROGRAM STUDI BISNIS DIGITAL</small>
+ </div>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>02 / 10</span></div>
 </section>
 
-<!-- 03 -->
+<!-- HALAMAN 3: MEMAHAMI -->
 <section class="page">
-<div class="kicker"><span>THE INVESTIGATION / 02</span><span>02—05</span></div>
-<div class="section-no">02</div>
-<h2 class="chapter">PENYEBAB<br>& DAMPAK.</h2>
-
-<h3>02.1 Penyebab Terjadinya Plagiarisme</h3>
-<p>Plagiarisme dapat terjadi karena kurangnya pemahaman mengenai cara mengutip dan mencantumkan referensi dengan benar. Sebagian mahasiswa belum mengetahui perbedaan antara mengutip, memparafrasakan, dan menyalin karya orang lain.</p>
-<p>Tekanan akademik juga dapat mendorong seseorang melakukan plagiarisme. Tuntutan menyelesaikan tugas dalam waktu singkat, keinginan mendapatkan nilai tinggi, serta kebiasaan menunda pekerjaan dapat menyebabkan seseorang mengambil jalan pintas.</p>
-<p>Perkembangan teknologi digital memberikan kemudahan dalam mengakses berbagai informasi. Namun, kemudahan tersebut dapat disalahgunakan apabila seseorang mengambil informasi dari internet tanpa mencantumkan sumbernya.</p>
-
-<h3>02.2 Dampak Plagiarisme</h3>
-<div class="row g-2">
-<div class="col-6">
-<div class="highlight h-100">
-<div class="big-number">01</div>
-<strong>Mutu pendidikan</strong>
-<p>Menurunkan kemampuan berpikir kritis dan menganalisis.</p>
-</div>
-</div>
-<div class="col-6">
-<div class="highlight h-100">
-<div class="big-number">02</div>
-<strong>Reputasi</strong>
-<p>Merusak kepercayaan dosen, institusi, dan masyarakat.</p>
-</div>
-</div>
-<div class="col-6">
-<div class="highlight h-100">
-<div class="big-number">03</div>
-<strong>Kreativitas</strong>
-<p>Menghambat kemampuan menghasilkan gagasan baru.</p>
-</div>
-</div>
-<div class="col-6">
-<div class="highlight h-100">
-<div class="big-number">04</div>
-<strong>Akademik</strong>
-<p>Dapat menimbulkan pembatalan tugas dan sanksi.</p>
-</div>
-</div>
-</div>
-<p>Menggunakan karya orang lain tanpa pengakuan juga dapat menimbulkan persoalan etika dan hukum terkait hak kekayaan intelektual.</p>
-<div class="footer"><span>THE PLAGIARISM FILE</span><span>03 / 05</span></div>
+ <div class="kicker"><span>CHAPTER 01 / THE BASICS</span><span>01—10</span></div>
+ <div class="chapter-number">01</div>
+ <h2 class="chapter-title">MEMAHAMI<br><span class="red">PLAGIARISME.</span></h2>
+ <h3>1.1 Pengertian Plagiarisme</h3>
+ <p>
+ Plagiarisme adalah tindakan mengambil atau menggunakan ide, gagasan, tulisan, data, maupun karya orang lain tanpa memberikan pengakuan atau sumber yang semestinya. Tindakan ini bertentangan dengan prinsip kejujuran dan tanggung jawab dalam dunia pendidikan maupun penelitian.
+ </p>
+ <p>
+ Dalam kegiatan akademik, sebuah karya tidak hanya dinilai berdasarkan panjang tulisan atau banyaknya referensi, tetapi juga berdasarkan keaslian gagasan, ketepatan penggunaan sumber, dan tanggung jawab penulis terhadap informasi yang disampaikan.
+ </p>
+ <h3>1.2 Mengapa Plagiarisme Menjadi Masalah?</h3>
+ <p>
+ Plagiarisme dapat merusak kepercayaan terhadap hasil penelitian, merugikan pencipta karya, dan menghambat perkembangan ilmu pengetahuan. Apabila praktik ini dibiarkan, lingkungan akademik berisiko kehilangan budaya berpikir kritis dan menghargai karya intelektual.
+ </p>
+ <div class="note">
+  <strong>KEY IDEA / 01</strong><br>
+  Karya akademik yang baik harus memiliki dasar informasi yang jelas, pemikiran yang dikembangkan sendiri, serta pengakuan terhadap sumber yang digunakan.
+ </div>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>03 / 10</span></div>
 </section>
 
-<!-- 04 -->
+<!-- HALAMAN 4: JENIS -->
 <section class="page">
-<div class="kicker"><span>THE INVESTIGATION / 03</span><span>03—05</span></div>
-<div class="section-no">03</div>
-<h2 class="chapter">STOP<br><em>PLAGIARISM.</em></h2>
-<p>Mencegah plagiarisme dimulai dari kebiasaan akademik yang jujur dan bertanggung jawab. Sumber informasi seharusnya menjadi bahan untuk mengembangkan pemikiran, bukan untuk disalin begitu saja.</p>
-
-<h3>01 / Cantumkan Sumber</h3>
-<p>Setiap menggunakan informasi, pendapat, atau gagasan orang lain, cantumkan sumber aslinya seperti buku, jurnal ilmiah, dan artikel.</p>
-
-<h3>02 / Lakukan Parafrasa</h3>
-<p>Sampaikan kembali informasi menggunakan susunan kalimat sendiri tanpa mengubah makna aslinya. Sumber tetap harus dicantumkan.</p>
-
-<h3>03 / Gunakan Kutipan Langsung</h3>
-<p>Jika menggunakan kalimat yang sama persis dengan sumber asli, gunakan tanda kutip dan sertakan identitas sumber.</p>
-
-<h3>04 / Manfaatkan Teknologi</h3>
-<p>Gunakan Turnitin atau pemeriksa kemiripan lainnya untuk membantu mengidentifikasi kesamaan tulisan. Persentase kemiripan bukan satu-satunya ukuran plagiarisme.</p>
-
-<h3>05 / Gunakan AI secara Bertanggung Jawab</h3>
-<p>AI dapat membantu mencari ide, memahami materi, dan memperbaiki struktur tulisan. Namun, hasilnya harus diperiksa, dikembangkan dengan pemahaman sendiri, dan digunakan sesuai aturan institusi pendidikan.</p>
-
-<h3>06 / Kembangkan Pemikiran Sendiri</h3>
-<p>Biasakan membaca berbagai referensi, membandingkan informasi, dan menyampaikan hasil analisis menggunakan pemahaman sendiri.</p>
-
-<div class="highlight">
-<strong>THE RULE:</strong><br>
-Gunakan teknologi untuk membantu berpikir, bukan menggantikan kejujuran dalam berkarya.
-</div>
-<div class="footer"><span>THE PLAGIARISM FILE</span><span>04 / 05</span></div>
+ <div class="kicker"><span>CHAPTER 02 / CLASSIFICATION</span><span>02—10</span></div>
+ <div class="chapter-number">02</div>
+ <h2 class="chapter-title">JENIS-JENIS<br><span class="red">PLAGIARISME.</span></h2>
+ <p>
+ Plagiarisme dapat terjadi dalam berbagai bentuk, baik secara sengaja maupun tidak sengaja. Berikut beberapa bentuk yang perlu dipahami:
+ </p>
+ <div class="row g-3">
+  <div class="col-6">
+   <div class="card-editorial">
+    <b>01</b>
+    <h4>Langsung</h4>
+    <p>Mengambil kalimat atau paragraf secara persis tanpa tanda kutip dan sumber.</p>
+   </div>
+  </div>
+  <div class="col-6">
+   <div class="card-editorial">
+    <b>02</b>
+    <h4>Tidak langsung</h4>
+    <p>Mengubah kata atau susunan kalimat tetapi tidak menyebutkan sumber gagasan.</p>
+   </div>
+  </div>
+  <div class="col-6">
+   <div class="card-editorial">
+    <b>03</b>
+    <h4>Gagasan</h4>
+    <p>Menggunakan ide, teori, atau konsep orang lain seolah-olah milik pribadi.</p>
+   </div>
+  </div>
+  <div class="col-6">
+   <div class="card-editorial">
+    <b>04</b>
+    <h4>Diri sendiri</h4>
+    <p>Menggunakan kembali karya sebelumnya tanpa pengungkapan yang sesuai.</p>
+   </div>
+  </div>
+ </div>
+ <h3>2.1 Plagiarisme Sumber</h3>
+ <p>
+ Bentuk lainnya adalah mencantumkan referensi yang tidak benar, tidak pernah dibaca, atau tidak mendukung pernyataan yang ditulis.
+ </p>
+ <div class="note">
+  <strong>PERHATIAN</strong><br>
+  Mencantumkan daftar pustaka saja tidak otomatis membuat sebuah tulisan bebas dari plagiarisme. Sumber harus dihubungkan dengan informasi yang benar-benar digunakan.
+ </div>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>04 / 10</span></div>
 </section>
 
-<!-- 05 -->
+<!-- HALAMAN 5: PENYEBAB DAMPAK -->
 <section class="page">
-<div class="kicker"><span>THE FINAL REPORT / 04</span><span>04—05</span></div>
-<div class="section-no">04</div>
-<h2 class="chapter">THE FINAL<br><em>VERDICT.</em></h2>
-<h3>Kesimpulan</h3>
-<p>Plagiarisme merupakan tindakan menggunakan ide, gagasan, maupun karya orang lain tanpa memberikan pengakuan yang semestinya kepada pemilik aslinya. Dalam dunia pendidikan, tindakan ini menjadi persoalan serius karena bertentangan dengan nilai kejujuran, tanggung jawab, dan integritas akademik.</p>
-<p>Plagiarisme dapat terjadi karena kurangnya pemahaman, tekanan akademik, serta penyalahgunaan teknologi digital. Dampaknya tidak hanya merugikan pemilik karya, tetapi juga dapat menghambat perkembangan kemampuan berpikir kritis, kreativitas, dan kualitas pendidikan.</p>
-<p>Oleh karena itu, setiap mahasiswa perlu membangun kebiasaan menulis secara jujur, mencantumkan sumber referensi, melakukan parafrasa dengan benar, serta menggunakan teknologi dan kecerdasan buatan secara bertanggung jawab.</p>
+ <div class="kicker"><span>CHAPTER 03 / CONSEQUENCES</span><span>03—10</span></div>
+ <div class="chapter-number">03</div>
+ <h2 class="chapter-title">PENYEBAB<br>& DAMPAK.</h2>
+ <h3>3.1 Faktor Penyebab</h3>
+ <p>
+ Plagiarisme dapat disebabkan oleh kurangnya pemahaman tentang teknik penulisan ilmiah, keterbatasan kemampuan mengolah informasi, tekanan menyelesaikan tugas, kebiasaan menyalin dari internet, serta lemahnya kesadaran tentang etika akademik.
+ </p>
+ <p>
+ Selain itu, kemudahan teknologi digital membuat informasi dapat disalin dalam waktu singkat. Tanpa sikap kritis dan tanggung jawab, kemudahan tersebut dapat disalahgunakan.
+ </p>
+ <h3>3.2 Dampak Plagiarisme</h3>
+ <div class="card-editorial">
+  <h4>01 / Kredibilitas</h4>
+  <p>Menurunkan kepercayaan terhadap mahasiswa, dosen, peneliti, dan karya akademik.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>02 / Reputasi</h4>
+  <p>Merusak nama baik individu maupun lembaga pendidikan dan penerbit ilmiah.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>03 / Kreativitas</h4>
+  <p>Menghambat perkembangan kemampuan berpikir kritis dan menghasilkan gagasan baru.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>04 / Konsekuensi</h4>
+  <p>Dapat menimbulkan sanksi akademik maupun persoalan hukum sesuai aturan yang berlaku.</p>
+ </div>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>05 / 10</span></div>
+</section>
 
-<div class="quote">
-"Karya yang baik bukan hanya tentang seberapa bagus hasilnya, tetapi juga tentang bagaimana proses pembuatannya. Menghargai karya orang lain merupakan bagian dari menghargai ilmu pengetahuan."
-</div>
+<!-- HALAMAN 6: PENCEGAHAN -->
+<section class="page">
+ <div class="kicker"><span>CHAPTER 04 / PREVENTION</span><span>04—10</span></div>
+ <div class="chapter-number">04</div>
+ <h2 class="chapter-title">CARA<br><span class="red">MENCEGAH.</span></h2>
+ <p>
+ Pencegahan plagiarisme dapat dimulai dari kebiasaan sederhana dalam membaca, mencatat, mengolah, dan menulis informasi.
+ </p>
+ <h3>Langkah-Langkah Pencegahan</h3>
+ <ol>
+  <li><b>Memahami kutipan dan parafrasa.</b> Pelajari perbedaan antara mengambil kalimat secara langsung dan menyampaikan kembali gagasan dengan bahasa sendiri.</li>
+  <li><b>Mencantumkan sumber.</b> Berikan pengakuan terhadap setiap gagasan atau informasi yang berasal dari pihak lain.</li>
+  <li><b>Menggunakan gaya sitasi.</b> Terapkan gaya penulisan referensi secara konsisten, seperti APA atau IEEE.</li>
+  <li><b>Menyusun daftar pustaka.</b> Cantumkan sumber yang benar-benar digunakan dalam tulisan.</li>
+  <li><b>Mengembangkan analisis sendiri.</b> Jangan hanya mengumpulkan informasi, tetapi pahami dan olah menjadi pemikiran sendiri.</li>
+  <li><b>Memeriksa tulisan.</b> Tinjau kembali isi tulisan sebelum dikumpulkan atau diterbitkan.</li>
+ </ol>
+ <h3>4.1 Parafrasa yang Benar</h3>
+ <p>
+ Parafrasa bukan sekadar mengganti beberapa kata dengan sinonim. Penulis perlu memahami gagasan sumber, kemudian menjelaskannya kembali menggunakan struktur kalimat sendiri tanpa mengubah makna. Sumber aslinya tetap harus dicantumkan.
+ </p>
+ <h3>4.2 Pentingnya Sitasi</h3>
+ <p>
+ Sitasi menunjukkan asal informasi dan membantu pembaca menelusuri sumber yang digunakan. Sitasi yang benar merupakan bentuk penghargaan terhadap kontribusi intelektual orang lain.
+ </p>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>06 / 10</span></div>
+</section>
 
-<h3>Daftar Pustaka</h3>
-<div class="refs">
-<p>1. Kementerian Pendidikan Nasional Republik Indonesia. (2010). <i>Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.</i></p>
-<p>2. Sastroasmoro, S. (2007). Beberapa catatan tentang plagiarisme. <i>Majalah Kedokteran Indonesia, 57</i>(8), 239–244.</p>
-<p>3. American Psychological Association. (2020). <i>Publication Manual of the American Psychological Association</i> (7th ed.).</p>
-<p>4. Committee on Publication Ethics. (2019). <i>COPE Discussion Document: Plagiarism in a Changing Publishing Landscape.</i></p>
-</div>
+<!-- HALAMAN 7: AI -->
+<section class="page">
+ <div class="kicker"><span>CHAPTER 05 / DIGITAL ETHICS</span><span>05—10</span></div>
+ <div class="chapter-number">05</div>
+ <h2 class="chapter-title">PLAGIARISME<br>& <span class="red">AI.</span></h2>
+ <p class="big-text">
+ Teknologi dapat membantu proses belajar, tetapi tanggung jawab tetap berada pada manusia.
+ </p>
+ <p>
+ Perkembangan Artificial Intelligence (AI) menghadirkan berbagai kemudahan dalam proses pembelajaran dan penelitian. Teknologi AI dapat membantu mencari ide, menyusun kerangka tulisan, memperbaiki bahasa, dan menjelaskan konsep yang sulit dipahami.
+ </p>
+ <p>
+ Namun, penggunaan AI juga menimbulkan tantangan etika. Hasil yang dihasilkan AI tidak otomatis menjadi karya ilmiah yang benar, akurat, atau bebas dari masalah plagiarisme. Informasi yang dihasilkan perlu diperiksa dan diverifikasi menggunakan sumber yang dapat dipercaya.
+ </p>
+ <h3>Prinsip Penggunaan AI yang Bertanggung Jawab</h3>
+ <ol>
+  <li>Gunakan AI sebagai alat bantu, bukan pengganti pemikiran kritis.</li>
+  <li>Periksa kebenaran data, kutipan, dan referensi yang dihasilkan.</li>
+  <li>Jangan mengakui hasil kerja orang lain atau AI sebagai proses penelitian pribadi jika tidak sesuai kenyataan.</li>
+  <li>Ikuti kebijakan kampus, jurnal, atau penerbit mengenai penggunaan AI.</li>
+  <li>Ungkapkan penggunaan AI apabila diwajibkan oleh aturan institusi atau penerbit.</li>
+ </ol>
+ <div class="note">
+  <strong>THE DIGITAL RULE</strong><br>
+  Gunakan AI untuk memperluas pemahaman, bukan untuk menghilangkan tanggung jawab atas karya yang dibuat.
+ </div>
+ <p>
+ Tanggung jawab akhir atas isi karya tetap berada pada penulis.
+ </p>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>07 / 10</span></div>
+</section>
 
-<div class="footer"><span>KUSMANDANI DAFFA OCTAVIAN</span><span>05 / 05</span></div>
+<!-- HALAMAN 8: INTEGRITAS -->
+<section class="page">
+ <div class="kicker"><span>CHAPTER 06 / ACADEMIC CULTURE</span><span>06—10</span></div>
+ <div class="chapter-number">06</div>
+ <h2 class="chapter-title">BUDAYA<br><span class="red">INTEGRITAS.</span></h2>
+ <p>
+ Integritas akademik merupakan landasan penting dalam menciptakan pendidikan dan penelitian yang berkualitas. Integritas mencakup kejujuran, kepercayaan, keadilan, penghormatan, tanggung jawab, dan keberanian dalam mempertahankan prinsip etika.
+ </p>
+ <p>
+ Mahasiswa perlu membiasakan diri menghasilkan tugas berdasarkan pemahaman dan pemikiran sendiri. Dosen berperan memberikan teladan, membimbing teknik penulisan ilmiah, serta menjelaskan aturan sitasi.
+ </p>
+ <h3>Peran Bersama</h3>
+ <div class="card-editorial">
+  <h4>MAHASISWA</h4>
+  <p>Belajar menulis secara mandiri, mengembangkan pemikiran, dan mencantumkan sumber.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>DOSEN</h4>
+  <p>Membimbing, mengedukasi, dan memberikan contoh etika akademik.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>PENELITI</h4>
+  <p>Menjaga transparansi metode, data, dan publikasi.</p>
+ </div>
+ <div class="card-editorial">
+  <h4>INSTITUSI</h4>
+  <p>Menetapkan kebijakan dan sistem pembinaan integritas.</p>
+ </div>
+ <p>
+ Budaya akademik yang sehat tidak hanya menghindari pelanggaran, tetapi juga menghargai proses belajar, kreativitas, dan kontribusi intelektual setiap individu.
+ </p>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>08 / 10</span></div>
+</section>
+
+<!-- HALAMAN 9: PENUTUP -->
+<section class="page">
+ <div class="kicker"><span>FINAL REPORT / CONCLUSION</span><span>09—10</span></div>
+ <div class="chapter-number">07</div>
+ <h2 class="chapter-title">THE FINAL<br><span class="red">VERDICT.</span></h2>
+ <h3>Penutup</h3>
+ <p>
+ Plagiarisme merupakan persoalan serius yang dapat memengaruhi kualitas pendidikan, penelitian, dan perkembangan ilmu pengetahuan. Pencegahan plagiarisme tidak cukup dilakukan melalui perangkat pemeriksa kemiripan tulisan, tetapi harus dimulai dari pemahaman dan kesadaran tentang pentingnya kejujuran intelektual.
+ </p>
+ <p>
+ Setiap penulis memiliki tanggung jawab untuk menghargai gagasan, pemikiran, dan karya orang lain. Dengan menerapkan teknik kutipan, parafrasa, dan penulisan referensi yang benar, kita dapat menghasilkan karya yang lebih bertanggung jawab dan dapat dipercaya.
+ </p>
+ <p>
+ Pada akhirnya, keaslian karya bukan hanya persoalan mendapatkan nilai atau pengakuan, melainkan cerminan karakter dan integritas seseorang. Mari membangun budaya akademik yang jujur, kritis, kreatif, dan bertanggung jawab.
+ </p>
+ <div class="quote">
+ "Menghargai karya orang lain adalah bagian dari membangun kualitas diri dan peradaban ilmu pengetahuan."
+ </div>
+ <div class="note">
+  <strong>OUR MESSAGE</strong><br>
+  Jadilah penulis yang tidak hanya menghasilkan karya, tetapi juga menghargai proses dan pemikiran di balik setiap karya.
+ </div>
+ <div class="page-footer"><span>THE PLAGIARISM FILE</span><span>09 / 10</span></div>
+</section>
+
+<!-- HALAMAN 10: REFERENSI DAN TERIMA KASIH -->
+<section class="page">
+ <div class="kicker"><span>DOCUMENTATION / REFERENCES</span><span>10—10</span></div>
+ <div class="chapter-number">08</div>
+ <h2 class="chapter-title">SUMBER<br><span class="red">REFERENSI.</span></h2>
+ <div class="references">
+  <p>1. Akbar, A., & Picard, M. (2019). Understanding plagiarism in Indonesia from the lens of plagiarism policy: Lessons for universities. <i>International Journal for Educational Integrity, 15</i>, Article 7. https://doi.org/10.1007/s40979-019-0044-2</p>
+  <p>2. Committee on Publication Ethics. (2016). <i>Text recycling guidelines.</i> COPE.</p>
+  <p>3. Pecorari, D., & Petrić, B. (2014). Plagiarism in second-language writing. <i>Language Teaching, 47</i>(3), 269–302. https://doi.org/10.1017/S0261444814000056</p>
+  <p>4. Republik Indonesia. (2014). <i>Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</i></p>
+  <p>5. Republik Indonesia. (2021). <i>Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 39 Tahun 2021 tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah.</i></p>
+ </div>
+ <div class="rule"></div>
+ <div class="quote">
+  THANK YOU FOR READING.
+ </div>
+ <p>
+ Mari membangun budaya pendidikan dan penelitian yang jujur, berkualitas, serta bertanggung jawab.
+ </p>
+ <div class="note">
+  <strong>THE PLAGIARISM FILE / 2026</strong><br>
+  KUSMANDANI DAFFA OCTAVIAN<br>
+  PROGRAM STUDI BISNIS DIGITAL
+ </div>
+ <div class="page-footer"><span>END OF DOCUMENT</span><span>10 / 10</span></div>
 </section>
 
 </div>
+</main>
+
+<!-- NAVIGASI -->
+<div class="navigation">
+ <button id="first" onclick="goTo(0)">|← AWAL</button>
+ <button id="prev" onclick="move(-1)">← SEBELUMNYA</button>
+ <span id="pageCount">01 / 10</span>
+ <button id="next" onclick="move(1)">BERIKUTNYA →</button>
+ <button id="last" onclick="goTo(9)">AKHIR →|</button>
 </div>
 
-<div class="controls">
-<button id="prev" onclick="movePage(-1)" disabled>← BACK</button>
-<span id="counter">01 / 05</span>
-<button id="next" onclick="movePage(1)">NEXT →</button>
+<div class="progress">
+ <div id="progressBar"></div>
 </div>
-<div class="hint">THE PLAGIARISM FILE • TURN THE PAGE TO CONTINUE</div>
+
+<div class="shortcuts">
+THE PLAGIARISM FILE • ACADEMIC INTEGRITY • 2026
+</div>
 
 <script>
 let current=0;
 const pages=document.querySelectorAll('.page');
+const total=pages.length;
+
 function update(){
- pages.forEach((p,i)=>{
-  p.classList.toggle('flipped',i<current);
+ pages.forEach((page,index)=>{
+  page.classList.toggle('active',index===current);
  });
- document.getElementById('counter').textContent=
- String(current+1).padStart(2,'0')+' / 05';
+ document.getElementById('pageCount').textContent=
+ String(current+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+
  document.getElementById('prev').disabled=current===0;
- document.getElementById('next').disabled=current===pages.length-1;
+ document.getElementById('first').disabled=current===0;
+ document.getElementById('next').disabled=current===total-1;
+ document.getElementById('last').disabled=current===total-1;
+
+ document.getElementById('progressBar').style.width=
+ ((current+1)/total*100)+'%';
+
+ document.getElementById('book').scrollIntoView({
+  behavior:'smooth',block:'nearest'
+ });
 }
-function movePage(d){
- current=Math.max(0,Math.min(pages.length-1,current+d));
+
+function move(direction){
+ current=Math.max(0,Math.min(total-1,current+direction));
  update();
 }
+
+function goTo(number){
+ current=Math.max(0,Math.min(total-1,number));
+ update();
+}
+
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+});
+
+update();
 </script>
+
 </body>
 </html>
